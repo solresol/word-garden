@@ -51,6 +51,10 @@
     {
       "slug": "h1ekwos",
       "published": "2026-11-02"
+    },
+    {
+      "slug": "doru",
+      "published": "2026-11-09"
     }
   ],
   "esperanto": [
@@ -105,6 +109,10 @@
     {
       "slug": "pano",
       "published": "2026-11-02"
+    },
+    {
+      "slug": "tablo",
+      "published": "2026-11-09"
     }
   ],
   "toki": [
@@ -159,6 +167,10 @@
     {
       "slug": "kili",
       "published": "2026-11-02"
+    },
+    {
+      "slug": "luka",
+      "published": "2026-11-09"
     }
   ],
   "solresol": [
@@ -213,6 +225,10 @@
     {
       "slug": "doredo",
       "published": "2026-11-02"
+    },
+    {
+      "slug": "dosoldo",
+      "published": "2026-11-09"
     }
   ]
 }
