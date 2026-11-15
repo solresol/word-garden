@@ -55,6 +55,10 @@
     {
       "slug": "doru",
       "published": "2026-11-09"
+    },
+    {
+      "slug": "h1nomn",
+      "published": "2026-11-16"
     }
   ],
   "esperanto": [
@@ -113,6 +117,10 @@
     {
       "slug": "tablo",
       "published": "2026-11-09"
+    },
+    {
+      "slug": "lerni",
+      "published": "2026-11-16"
     }
   ],
   "toki": [
@@ -171,6 +179,10 @@
     {
       "slug": "luka",
       "published": "2026-11-09"
+    },
+    {
+      "slug": "nasin",
+      "published": "2026-11-16"
     }
   ],
   "solresol": [
@@ -229,6 +241,10 @@
     {
       "slug": "dosoldo",
       "published": "2026-11-09"
+    },
+    {
+      "slug": "refasi",
+      "published": "2026-11-16"
     }
   ]
 }
