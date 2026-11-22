@@ -59,6 +59,10 @@
     {
       "slug": "h1nomn",
       "published": "2026-11-16"
+    },
+    {
+      "slug": "pods",
+      "published": "2026-11-23"
     }
   ],
   "esperanto": [
@@ -121,6 +125,10 @@
     {
       "slug": "lerni",
       "published": "2026-11-16"
+    },
+    {
+      "slug": "ghardeno",
+      "published": "2026-11-23"
     }
   ],
   "toki": [
@@ -183,6 +191,10 @@
     {
       "slug": "nasin",
       "published": "2026-11-16"
+    },
+    {
+      "slug": "lape",
+      "published": "2026-11-23"
     }
   ],
   "solresol": [
@@ -245,6 +257,10 @@
     {
       "slug": "refasi",
       "published": "2026-11-16"
+    },
+    {
+      "slug": "fala",
+      "published": "2026-11-23"
     }
   ]
 }
