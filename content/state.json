@@ -63,6 +63,10 @@
     {
       "slug": "pods",
       "published": "2026-11-23"
+    },
+    {
+      "slug": "ker",
+      "published": "2026-11-30"
     }
   ],
   "esperanto": [
@@ -129,6 +133,10 @@
     {
       "slug": "ghardeno",
       "published": "2026-11-23"
+    },
+    {
+      "slug": "shlosi",
+      "published": "2026-11-30"
     }
   ],
   "toki": [
@@ -195,6 +203,10 @@
     {
       "slug": "lape",
       "published": "2026-11-23"
+    },
+    {
+      "slug": "kiwen",
+      "published": "2026-11-30"
     }
   ],
   "solresol": [
@@ -261,6 +273,10 @@
     {
       "slug": "fala",
       "published": "2026-11-23"
+    },
+    {
+      "slug": "dosido",
+      "published": "2026-11-30"
     }
   ]
 }
