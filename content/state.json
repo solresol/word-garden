@@ -67,6 +67,10 @@
     {
       "slug": "ker",
       "published": "2026-11-30"
+    },
+    {
+      "slug": "kwo",
+      "published": "2026-12-07"
     }
   ],
   "esperanto": [
@@ -137,6 +141,10 @@
     {
       "slug": "shlosi",
       "published": "2026-11-30"
+    },
+    {
+      "slug": "skribi",
+      "published": "2026-12-07"
     }
   ],
   "toki": [
@@ -207,6 +215,10 @@
     {
       "slug": "kiwen",
       "published": "2026-11-30"
+    },
+    {
+      "slug": "open",
+      "published": "2026-12-07"
     }
   ],
   "solresol": [
@@ -277,6 +289,10 @@
     {
       "slug": "dosido",
       "published": "2026-11-30"
+    },
+    {
+      "slug": "solsi",
+      "published": "2026-12-07"
     }
   ]
 }
