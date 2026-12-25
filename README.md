@@ -13,7 +13,7 @@ Rootle randomly draws from entries published before the current featured word. E
 
 `content/solresol-lexicon.json` is a dated snapshot of 2,660 English glosses from the community-edited Garrison Osteen translation of Sudre, with the source URL and CSV hash. It supplies guess feedback, independently of the publication queue. Some assignments differ from Gajewski; unlisted sequences are not assigned invented meanings. Builds use the saved snapshot and do not fetch the dictionary.
 
-There is no runtime application or database. Content and publication state are JSON in Git. GitHub Actions builds the static trees and publishes them to `merah`.
+There is no runtime application or database. Content and publication state are JSON in Git. GitHub-hosted Actions builds the static trees and publishes them to Cloudflare Workers Static Assets.
 
 ## Local use
 
@@ -39,18 +39,11 @@ git push
 
 `Publish due words` runs at 16:17 UTC on Sunday, which is early Monday morning in Sydney. All four gardens advance on Monday. The workflow commits only `content/state.json`, pushes it, and dispatches the deploy workflow because GitHub suppresses ordinary push-triggered workflows for commits made with `GITHUB_TOKEN`.
 
-Any ordinary push to `main` triggers `Deploy Word Garden`. The deployment builds all four sites, checks links and feeds, rsyncs them to their explicit vhost roots on `merah`, and smoke-tests public HTTPS.
+Any ordinary push to `main` triggers `Deploy Word Garden`. The deployment builds all four sites, tests links and feeds, uploads indexable static assets to four existing scoped Workers, then verifies the public HTTPS endpoints byte-for-byte. The Monday publisher still explicitly dispatches the same deploy workflow.
 
-The repository needs two Actions secrets:
+The repository uses `WORD_GARDEN_CLOUDFLARE_API_TOKEN` (the four existing Workers only), `CLOUDFLARE_ACCOUNT_ID`, and the activation variable `WORD_GARDEN_PRODUCTION_ACTIVE=true`. Cloudflare dashboard routes bind the four original public hostnames; routine deployments never edit DNS or routes. The older Merah SSH secrets and scripts are retained solely for rollback, not used by the hosted deploy. See [deployment.md](docs/deployment.md).
 
-- `DEPLOYMENT_SSH_KEY`: private half of the dedicated `wordgarden` deploy key
-- `DEPLOY_KNOWN_HOSTS`: pinned `merah.cassia.ifost.org.au` SSH host-key line
-
-The OpenBSD vhost snippets are in `infra/httpd.conf`. See [deployment.md](docs/deployment.md) for the host and DNS checklist.
-
-`scripts/ensure_cloudflare_dns.sh` audits or applies only the four intended proxied records using the local `~/.cloudflare` token.
-
-A separate, opt-in [Cloudflare canary migration workflow](docs/cloudflare-migration.md) prepares independent static Workers without changing the existing production deployment.
+The [canary workflow and migration notes](docs/cloudflare-migration.md) describe the reversible pre-cutover process; the upload gate prevents it modifying the production Workers after activation.
 
 ## Editorial model
 

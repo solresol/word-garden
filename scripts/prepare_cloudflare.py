@@ -15,6 +15,18 @@ FREE_FILE_LIMIT = 20_000
 FREE_ASSET_LIMIT = 25 * 1024 * 1024
 
 
+def validate_production_configs() -> None:
+    """Check exact immutable Workers and leave routes under dashboard control."""
+    for key in SITE_KEYS:
+        canary = json.loads((CONFIG_DIR / f"{key}.json").read_text())
+        expected = dict(canary)
+        expected["workers_dev"] = False
+        expected["assets"] = dict(canary["assets"], directory=f"../../../dist/{key}")
+        production = json.loads((CONFIG_DIR / "production" / f"{key}.json").read_text())
+        if production != expected or "route" in production or "routes" in production:
+            raise ValueError(f"{key}: unexpected production configuration or route")
+
+
 def prepare(dist: Path, *, production: bool = False) -> dict:
     errors = verify(dist)
     if errors:
@@ -64,5 +76,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("dist", type=Path, nargs="?", default=ROOT / "dist")
     parser.add_argument("--production", action="store_true", help="use indexable production headers")
+    parser.add_argument("--validate-production-configs", action="store_true", help="also check the four route-preserving production configs")
     args = parser.parse_args()
+    if args.validate_production_configs:
+        validate_production_configs()
     print(json.dumps(prepare(args.dist.resolve(), production=args.production), indent=2, ensure_ascii=False))
