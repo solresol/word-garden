@@ -1,0 +1,17 @@
+/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+/feed.xml
+  Content-Type: application/rss+xml
+/sitemap.xml
+  Content-Type: application/xml
+/assets/favicon.svg
+  Content-Type: image/svg+xml
+/graphs/*
+  Content-Type: image/svg+xml
+/build.json
+  Cache-Control: no-cache
+/api/today.json
+  Cache-Control: no-cache
+/feed.json
+  Cache-Control: no-cache
