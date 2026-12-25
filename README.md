@@ -39,7 +39,7 @@ git push
 
 `Publish due words` runs at 16:17 UTC on Sunday, which is early Monday morning in Sydney. All four gardens advance on Monday. The workflow commits only `content/state.json`, pushes it, and dispatches the deploy workflow because GitHub suppresses ordinary push-triggered workflows for commits made with `GITHUB_TOKEN`.
 
-Any ordinary push to `main` triggers `Deploy Word Garden`. The deployment builds all four sites, tests links and feeds, uploads indexable static assets to four existing scoped Workers, then verifies the public HTTPS endpoints byte-for-byte. The Monday publisher still explicitly dispatches the same deploy workflow.
+Any ordinary push to `main` triggers `Deploy Word Garden`. The deployment builds all four sites, tests links and feeds, uploads indexable static assets to four existing scoped Workers, then verifies the public HTTPS endpoints byte-for-byte, accepting only the existing Cloudflare zone analytics beacon on HTML. The Monday publisher still explicitly dispatches the same deploy workflow.
 
 The repository uses `WORD_GARDEN_CLOUDFLARE_API_TOKEN` (the four existing Workers only), `CLOUDFLARE_ACCOUNT_ID`, and the activation variable `WORD_GARDEN_PRODUCTION_ACTIVE=true`. Cloudflare dashboard routes bind the four original public hostnames; routine deployments never edit DNS or routes. The older Merah SSH secrets and scripts are retained solely for rollback, not used by the hosted deploy. See [deployment.md](docs/deployment.md).
 
