@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
+import re
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -46,6 +46,26 @@ def fetch(base: str, path: str, allowed_types: set[str], expected_status: int = 
         return response.read()
 
 
+# Cloudflare's existing zone-level Web Analytics option injects one beacon into
+# HTML responses at the public custom hostname. Accept only this exact provider
+# transform and only immediately before the closing body; do not ignore other
+# differences or weaken the byte-exact verification of non-HTML assets.
+CLOUDFLARE_BEACON = re.compile(
+    rb'<script type="module" src="https://static\.cloudflareinsights\.com/beacon\.min\.js/[A-Za-z0-9]+" '
+    rb'integrity="sha512-[A-Za-z0-9+/=]+" data-cf-beacon=\'[^\'\r\n]+\' '
+    rb'crossorigin="anonymous"></script>\n(?=</body>)'
+)
+
+
+def compare_asset(remote: bytes, local: bytes, *, public_html: bool = False) -> bool:
+    if remote == local:
+        return True
+    if not public_html:
+        return False
+    normalized, count = CLOUDFLARE_BEACON.subn(b"", remote)
+    return count == 1 and normalized == local
+
+
 def check_site(site: Path, base: str, canary: bool = False) -> int:
     target = urlsplit(base)
     if target.scheme != "https" and not (target.scheme == "http" and target.hostname in {"localhost", "127.0.0.1"}):
@@ -55,6 +75,7 @@ def check_site(site: Path, base: str, canary: bool = False) -> int:
     build = json.loads((site / "build.json").read_text())
     today = json.loads((site / "api/today.json").read_text())
     rev = build["revision"][:12]
+    is_production_hostname = not canary and target.hostname == f"{build['site']}.symmachus.org"
     entries = [
         ("/", "index.html", {"text/html"}),
         ("/archive/", "archive/index.html", {"text/html"}),
@@ -83,12 +104,12 @@ def check_site(site: Path, base: str, canary: bool = False) -> int:
     for request_path, file_path, mime in entries:
         remote = fetch(base, request_path, mime, noindex=canary)
         local = (site / file_path).read_bytes()
-        if hashlib.sha256(remote).digest() != hashlib.sha256(local).digest():
+        if not compare_asset(remote, local, public_html=(is_production_hostname and mime == {"text/html"})):
             raise ValueError(f"{request_path}: SHA-256 differs from the local build {build['revision']}")
     missing = fetch(base, "/__word_garden_canary_missing__", {"text/html"}, expected_status=404, noindex=canary)
-    if missing != (site / "404.html").read_bytes():
+    if not compare_asset(missing, (site / "404.html").read_bytes(), public_html=is_production_hostname):
         raise ValueError("404 did not return the generated custom error page")
-    print(f"{build['site']}: {len(entries) + 1} exact responses verified; revision {build['revision']}, built {build['built_for']}, word {today['headword']} ({today['published']})")
+    print(f"{build['site']}: {len(entries) + 1} exact responses verified (allowing only the known Cloudflare HTML beacon for custom domains); revision {build['revision']}, built {build['built_for']}, word {today['headword']} ({today['published']})")
     return len(entries) + 1
 
 

@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build
 import prepare_cloudflare
+import verify_cloudflare
 
 
 class CloudflarePreparationTests(unittest.TestCase):
@@ -34,6 +35,15 @@ class CloudflarePreparationTests(unittest.TestCase):
                     self.assertIn("noindex", (dist / site / "_headers").read_text())
                     self.assertEqual(result["build"]["site"], site)
 
+    def test_production_configs_keep_dashboard_routes_and_disable_alternate_urls(self):
+        prepare_cloudflare.validate_production_configs()
+        for site in build.SITE_KEYS:
+            config = json.loads((ROOT / "infra/cloudflare/production" / f"{site}.json").read_text())
+            self.assertFalse(config["workers_dev"])
+            self.assertFalse(config["preview_urls"])
+            self.assertNotIn("routes", config)
+            self.assertNotIn("route", config)
+
     def test_production_headers_keep_mime_without_noindex(self):
         with tempfile.TemporaryDirectory() as directory:
             dist = Path(directory) / "dist"
@@ -44,6 +54,17 @@ class CloudflarePreparationTests(unittest.TestCase):
                 self.assertNotIn("noindex", headers)
                 self.assertIn("Content-Type: application/rss+xml", headers)
                 self.assertIn("X-Content-Type-Options: nosniff", headers)
+
+    def test_public_html_allows_only_known_cloudflare_analytics_transform(self):
+        local = b"<body>test</body>"
+        beacon = (b'<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v123" '
+                  b'integrity="sha512-ABC+xyz=" data-cf-beacon=\'{"version":"example"}\' '
+                  b'crossorigin="anonymous"></script>\n')
+        remote = local.replace(b"</body>", beacon + b"</body>")
+        self.assertTrue(verify_cloudflare.compare_asset(remote, local, public_html=True))
+        self.assertFalse(verify_cloudflare.compare_asset(remote, local))
+        self.assertFalse(verify_cloudflare.compare_asset(remote.replace(b"test", b"changed"), local, public_html=True))
+        self.assertFalse(verify_cloudflare.compare_asset(remote.replace(b"cloudflareinsights.com", b"unexpected.example"), local, public_html=True))
 
     def test_hidden_files_are_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

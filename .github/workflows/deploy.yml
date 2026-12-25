@@ -25,53 +25,43 @@ jobs:
           python-version: "3.12"
       - name: Install Graphviz
         run: sudo apt-get update && sudo apt-get install -y graphviz
-      - name: Build and verify
-        run: |
-          python scripts/build.py --today "$(TZ=Australia/Sydney date +%F)"
-          python scripts/verify.py dist
-      - name: Load deployment key
+      - name: Require production cutover to be active
         env:
-          DEPLOYMENT_SSH_KEY: ${{ secrets.DEPLOYMENT_SSH_KEY }}
-        run: |
-          eval "$(ssh-agent -s)"
-          printf 'SSH_AUTH_SOCK=%s\n' "$SSH_AUTH_SOCK" >> "$GITHUB_ENV"
-          printf 'SSH_AGENT_PID=%s\n' "$SSH_AGENT_PID" >> "$GITHUB_ENV"
-          printf '%s\n' "$DEPLOYMENT_SSH_KEY" | ssh-add -
-      - name: Trust merah host key
+          PRODUCTION_ACTIVE: ${{ vars.WORD_GARDEN_PRODUCTION_ACTIVE }}
+        run: test "$PRODUCTION_ACTIVE" = true
+      - name: Build and verify indexable assets
         env:
-          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
-        run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          chmod 600 ~/.ssh/known_hosts
-      - name: Publish static files
-        env:
-          DEPLOY_HOST: merah.cassia.ifost.org.au
-          DEPLOY_USER: wordgarden
           BUILD_DATE: ${{ vars.BUILD_DATE_OVERRIDE }}
         run: |
-          if [ -z "$BUILD_DATE" ]; then unset BUILD_DATE; fi
-          scripts/deploy.sh
+          python -m unittest discover -s tests -v
+          python scripts/build.py --today "${BUILD_DATE:-$(TZ=Australia/Sydney date +%F)}"
+          python scripts/verify.py dist
+          python scripts/prepare_cloudflare.py dist --production --validate-production-configs
+      - name: Install pinned Wrangler
+        run: npm install --prefix "$RUNNER_TEMP/word-garden-wrangler" --no-audit --no-fund wrangler@4.177.0
+      - name: Validate production configs without credentials
+        env:
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          for site in pie esperanto toki solresol; do
+            "$RUNNER_TEMP/word-garden-wrangler/node_modules/.bin/wrangler" deploy --config "infra/cloudflare/production/$site.json" --dry-run --outdir "$RUNNER_TEMP/wg-dryrun/$site"
+          done
+      - name: Publish four existing Workers without changing dashboard routes
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.WORD_GARDEN_CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/main"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          test -n "$CLOUDFLARE_API_TOKEN"
+          for site in pie esperanto toki solresol; do
+            "$RUNNER_TEMP/word-garden-wrangler/node_modules/.bin/wrangler" deploy --config "infra/cloudflare/production/$site.json"
+          done
       - name: Verify public endpoints
         run: |
-          check_type() {
-            url=$1
-            expected=$2
-            actual=$(curl --fail --silent --show-error --retry 6 --retry-delay 5 \
-              --output /dev/null --write-out '%{content_type}' "$url")
-            case "$actual" in
-              "$expected"|"$expected;"*) ;;
-              *) echo "$url: expected $expected, got $actual" >&2; return 1 ;;
-            esac
-          }
-          revision=$(git rev-parse --short=12 HEAD)
+          set -euo pipefail
           for site in pie esperanto toki solresol; do
-            base="https://${site}.symmachus.org"
-            check_type "$base/" text/html
-            check_type "$base/feed.xml" application/rss+xml
-            check_type "$base/sitemap.xml" application/xml
-            check_type "$base/assets/favicon.svg?v=$revision" image/svg+xml
-          done
-          for graph in dist/pie/graphs/*.svg; do
-            check_type "https://pie.symmachus.org/graphs/$(basename "$graph")?v=$revision" image/svg+xml
+            python scripts/verify_cloudflare.py "$site" "https://${site}.symmachus.org"
           done
