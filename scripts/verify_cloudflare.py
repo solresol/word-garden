@@ -21,12 +21,17 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def fetch(base: str, path: str, allowed_types: set[str], expected_status: int = 200, noindex: bool = False) -> bytes:
     opener = urllib.request.build_opener(NoRedirect())
-    request = urllib.request.Request(base.rstrip("/") + path, headers={"Cache-Control": "no-cache"})
+    # Cloudflare's workers.dev integrity check rejects some default library agents.
+    # Identify this automated verifier truthfully; do not impersonate a browser.
+    request = urllib.request.Request(
+        base.rstrip("/") + path,
+        headers={"Cache-Control": "no-cache", "User-Agent": "WordGarden-Deployment-Check/1.0 (+https://github.com/solresol/word-garden)"},
+    )
     try:
         response = opener.open(request, timeout=30)
     except urllib.error.HTTPError as exc:
         if exc.code != expected_status:
-            raise
+            raise ValueError(f"{path}: expected HTTP {expected_status}, got HTTP {exc.code}") from exc
         response = exc
     with response:
         if response.status != expected_status:
