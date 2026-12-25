@@ -63,5 +63,5 @@ jobs:
         run: |
           set -euo pipefail
           for site in pie esperanto toki solresol; do
-            python scripts/verify_cloudflare.py "$site" "https://${site}.symmachus.org"
+            python scripts/verify_cloudflare.py "$site" "https://${site}.symmachus.org" --wait-seconds 90
           done

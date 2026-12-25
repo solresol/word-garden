@@ -66,6 +66,12 @@ class CloudflarePreparationTests(unittest.TestCase):
         self.assertFalse(verify_cloudflare.compare_asset(remote.replace(b"test", b"changed"), local, public_html=True))
         self.assertFalse(verify_cloudflare.compare_asset(remote.replace(b"cloudflareinsights.com", b"unexpected.example"), local, public_html=True))
 
+    def test_propagation_retry_is_narrow(self):
+        self.assertTrue(verify_cloudflare.may_be_propagating(ValueError("/archive/: SHA-256 differs from the local build abc")))
+        self.assertTrue(verify_cloudflare.may_be_propagating(ValueError("/graphs/a.svg: expected indexable production headers")))
+        for message in ("/: expected HTTP 200, got HTTP 403", "/: expected HTTP 200, got HTTP 401", "/feed.xml: expected application/rss+xml, got text/html"):
+            self.assertFalse(verify_cloudflare.may_be_propagating(ValueError(message)))
+
     def test_hidden_files_are_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             dist = Path(directory) / "dist"

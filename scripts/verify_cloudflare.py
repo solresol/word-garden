@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -113,11 +114,33 @@ def check_site(site: Path, base: str, canary: bool = False) -> int:
     return len(entries) + 1
 
 
+def may_be_propagating(error: ValueError) -> bool:
+    message = str(error)
+    return any(fragment in message for fragment in (
+        "SHA-256 differs from the local build", "expected indexable production headers",
+        "expected non-indexable canary headers", "404 did not return the generated custom error page",
+    ))
+
+
+def check_with_propagation_window(site: Path, base: str, canary: bool, wait_seconds: int) -> int:
+    deadline = time.monotonic() + wait_seconds
+    while True:
+        try:
+            return check_site(site, base, canary)
+        except ValueError as error:
+            # Do not retry denied requests, bad MIME types, network failures or other unexpected errors.
+            if not may_be_propagating(error) or time.monotonic() >= deadline:
+                raise
+            print(f"Waiting for version propagation: {error}", flush=True)
+            time.sleep(min(10, max(0, deadline - time.monotonic())))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("site", choices=SITE_KEYS)
     parser.add_argument("base_url")
     parser.add_argument("--dist", type=Path, default=Path(__file__).resolve().parents[1] / "dist")
     parser.add_argument("--canary", action="store_true", help="require noindex response headers")
+    parser.add_argument("--wait-seconds", type=int, default=0, choices=range(0, 121), metavar="0-120", help="bounded retry for stale version or headers only")
     args = parser.parse_args()
-    check_site(args.dist / args.site, args.base_url, args.canary)
+    check_with_propagation_window(args.dist / args.site, args.base_url, args.canary, args.wait_seconds)
