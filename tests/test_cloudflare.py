@@ -1,0 +1,48 @@
+"""Tests for the non-production Cloudflare build preparation."""
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import build
+import prepare_cloudflare
+
+
+class CloudflarePreparationTests(unittest.TestCase):
+    def test_four_small_static_isolated_canaries(self):
+        with tempfile.TemporaryDirectory() as directory:
+            dist = Path(directory) / "dist"
+            build.build(dist, date(2026, 12, 25))
+            results = prepare_cloudflare.prepare(dist)
+            self.assertEqual(set(results), set(build.SITE_KEYS))
+            for site, result in results.items():
+                with self.subTest(site=site):
+                    config = json.loads((ROOT / "infra/cloudflare" / f"{site}.json").read_text())
+                    self.assertTrue(config["workers_dev"])
+                    self.assertNotIn("routes", config)
+                    self.assertNotIn("main", config)
+                    self.assertEqual(config["assets"]["not_found_handling"], "404-page")
+                    self.assertLessEqual(result["files"], prepare_cloudflare.FREE_FILE_LIMIT)
+                    self.assertLessEqual(result["largest_asset_bytes"], prepare_cloudflare.FREE_ASSET_LIMIT)
+                    self.assertIn("noindex", (dist / site / "_headers").read_text())
+                    self.assertEqual(result["build"]["site"], site)
+
+    def test_hidden_files_are_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            dist = Path(directory) / "dist"
+            build.build(dist, date(2026, 12, 25))
+            # Synthetic filename only; no real secrets are created.
+            (dist / "pie" / ".unwanted").touch()
+            with self.assertRaisesRegex(ValueError, "unexpected hidden file"):
+                prepare_cloudflare.prepare(dist)
+
+
+if __name__ == "__main__":
+    unittest.main()

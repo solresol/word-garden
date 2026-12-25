@@ -1,0 +1,73 @@
+name: Prepare Cloudflare Word Garden canaries
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_canaries:
+        description: "Upload only the four separate workers.dev canaries (no production domains)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: word-garden-cloudflare-canary
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: "3.12"
+      - name: Install Graphviz
+        run: sudo apt-get update && sudo apt-get install -y graphviz
+      - name: Test, build and verify generated files
+        run: |
+          python -m unittest discover -s tests -v
+          python scripts/build.py --today "$(TZ=Australia/Sydney date +%F)"
+          python scripts/verify.py dist
+          python scripts/prepare_cloudflare.py dist
+      - name: Install pinned Wrangler
+        run: npm install --prefix "$RUNNER_TEMP/word-garden-wrangler" --no-audit --no-fund wrangler@4.177.0
+      - name: Validate static-asset configs without Cloudflare access
+        env:
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          for site in pie esperanto toki solresol; do
+            "$RUNNER_TEMP/word-garden-wrangler/node_modules/.bin/wrangler" deploy --config "infra/cloudflare/$site.json" --dry-run --outdir "$RUNNER_TEMP/wg-dryrun/$site"
+          done
+      - name: Upload four isolated canaries (explicit opt-in)
+        if: inputs.publish_canaries
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.WORD_GARDEN_CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_WORKERS_SUBDOMAIN: ${{ vars.CLOUDFLARE_WORKERS_SUBDOMAIN }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/main"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          test -n "$CLOUDFLARE_API_TOKEN"
+          [[ "$CLOUDFLARE_WORKERS_SUBDOMAIN" =~ ^[a-z0-9][a-z0-9-]*$ ]]
+          for site in pie esperanto toki solresol; do
+            "$RUNNER_TEMP/word-garden-wrangler/node_modules/.bin/wrangler" deploy --config "infra/cloudflare/$site.json"
+            base="https://word-garden-${site}-canary.${CLOUDFLARE_WORKERS_SUBDOMAIN}.workers.dev"
+            for attempt in 1 2 3 4 5 6; do
+              if python scripts/verify_cloudflare.py "$site" "$base" --canary; then
+                break
+              fi
+              if [ "$attempt" -eq 6 ]; then
+                exit 1
+              fi
+              sleep 5
+            done
+          done

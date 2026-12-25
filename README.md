@@ -50,6 +50,8 @@ The OpenBSD vhost snippets are in `infra/httpd.conf`. See [deployment.md](docs/d
 
 `scripts/ensure_cloudflare_dns.sh` audits or applies only the four intended proxied records using the local `~/.cloudflare` token.
 
+A separate, opt-in [Cloudflare canary migration workflow](docs/cloudflare-migration.md) prepares independent static Workers without changing the existing production deployment.
+
 ## Editorial model
 
 The opening queue contains twelve entries for each garden. See [editorial.md](docs/editorial.md) before adding more. In particular:

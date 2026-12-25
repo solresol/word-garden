@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Check one Word Garden canary or live site against locally built artifacts."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import urllib.error
+import urllib.request
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+from verify import SITE_KEYS
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        # Never mistake a redirect back to Merah for a working Cloudflare site.
+        return None
+
+
+def fetch(base: str, path: str, allowed_types: set[str], expected_status: int = 200, noindex: bool = False) -> bytes:
+    opener = urllib.request.build_opener(NoRedirect())
+    request = urllib.request.Request(base.rstrip("/") + path, headers={"Cache-Control": "no-cache"})
+    try:
+        response = opener.open(request, timeout=30)
+    except urllib.error.HTTPError as exc:
+        if exc.code != expected_status:
+            raise
+        response = exc
+    with response:
+        if response.status != expected_status:
+            raise ValueError(f"{path}: expected status {expected_status}, got {response.status}")
+        media_type = response.headers.get_content_type()
+        if media_type not in allowed_types:
+            raise ValueError(f"{path}: expected one of {allowed_types}, got {media_type}")
+        if noindex and "noindex" not in response.headers.get("X-Robots-Tag", "").lower():
+            raise ValueError(f"{path}: canary must not be indexed")
+        return response.read()
+
+
+def check_site(site: Path, base: str, canary: bool = False) -> int:
+    target = urlsplit(base)
+    if target.scheme != "https" and not (target.scheme == "http" and target.hostname in {"localhost", "127.0.0.1"}):
+        raise ValueError("Require HTTPS (or localhost for local smoke testing)")
+    if not target.hostname or target.username or target.password or target.path not in {"", "/"} or target.query or target.fragment:
+        raise ValueError("Base URL must be an origin only")
+    build = json.loads((site / "build.json").read_text())
+    today = json.loads((site / "api/today.json").read_text())
+    rev = build["revision"][:12]
+    entries = [
+        ("/", "index.html", {"text/html"}),
+        ("/archive/", "archive/index.html", {"text/html"}),
+        ("/about/", "about/index.html", {"text/html"}),
+        ("/rootle/", "rootle/index.html", {"text/html"}),
+        ("/build.json", "build.json", {"application/json"}),
+        ("/api/today.json", "api/today.json", {"application/json"}),
+        ("/feed.xml", "feed.xml", {"application/rss+xml"}),
+        ("/feed.json", "feed.json", {"application/json"}),
+        ("/sitemap.xml", "sitemap.xml", {"application/xml"}),
+        (f"/assets/favicon.svg?v={rev}", "assets/favicon.svg", {"image/svg+xml"}),
+        (f"/assets/site.css?v={rev}", "assets/site.css", {"text/css"}),
+        (f"/assets/rootle.js?v={rev}", "assets/rootle.js", {"application/javascript", "text/javascript"}),
+        (f"/assets/rootle-engine.js?v={rev}", "assets/rootle-engine.js", {"application/javascript", "text/javascript"}),
+    ]
+    # Current archived word, every current PIE graph, and Solresol game data must work.
+    archive = urlsplit(today["url"]).path
+    entries.append((archive, unquote(archive.strip("/")) + "/index.html", {"text/html"}))
+    for graph in sorted((site / "graphs").glob("*.svg")):
+        entries.append((f"/graphs/{graph.name}?v={rev}", f"graphs/{graph.name}", {"image/svg+xml"}))
+    if build["site"] == "solresol":
+        entries.extend([
+            (f"/assets/solresol.js?v={rev}", "assets/solresol.js", {"application/javascript", "text/javascript"}),
+            ("/api/solresol-lexicon.json", "api/solresol-lexicon.json", {"application/json"}),
+        ])
+    for request_path, file_path, mime in entries:
+        remote = fetch(base, request_path, mime, noindex=canary)
+        local = (site / file_path).read_bytes()
+        if hashlib.sha256(remote).digest() != hashlib.sha256(local).digest():
+            raise ValueError(f"{request_path}: SHA-256 differs from the local build {build['revision']}")
+    missing = fetch(base, "/__word_garden_canary_missing__", {"text/html"}, expected_status=404, noindex=canary)
+    if missing != (site / "404.html").read_bytes():
+        raise ValueError("404 did not return the generated custom error page")
+    print(f"{build['site']}: {len(entries) + 1} exact responses verified; revision {build['revision']}, built {build['built_for']}, word {today['headword']} ({today['published']})")
+    return len(entries) + 1
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("site", choices=SITE_KEYS)
+    parser.add_argument("base_url")
+    parser.add_argument("--dist", type=Path, default=Path(__file__).resolve().parents[1] / "dist")
+    parser.add_argument("--canary", action="store_true", help="require noindex response headers")
+    args = parser.parse_args()
+    check_site(args.dist / args.site, args.base_url, args.canary)
