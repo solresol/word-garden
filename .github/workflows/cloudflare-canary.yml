@@ -8,6 +8,11 @@ on:
         required: true
         type: boolean
         default: false
+      verify_public_http:
+        description: "Run the Python public endpoint verifier (disable only when arranging separate verification)"
+        required: true
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -60,14 +65,20 @@ jobs:
           [[ "$CLOUDFLARE_WORKERS_SUBDOMAIN" =~ ^[a-z0-9][a-z0-9-]*$ ]]
           for site in pie esperanto toki solresol; do
             "$RUNNER_TEMP/word-garden-wrangler/node_modules/.bin/wrangler" deploy --config "infra/cloudflare/$site.json"
-            base="https://word-garden-${site}-canary.${CLOUDFLARE_WORKERS_SUBDOMAIN}.workers.dev"
-            for attempt in 1 2 3 4 5 6; do
-              if python scripts/verify_cloudflare.py "$site" "$base" --canary; then
-                break
-              fi
-              if [ "$attempt" -eq 6 ]; then
-                exit 1
-              fi
-              sleep 5
-            done
           done
+      - name: Verify the uploaded canaries' public endpoints
+        if: inputs.publish_canaries && inputs.verify_public_http
+        env:
+          CLOUDFLARE_WORKERS_SUBDOMAIN: ${{ vars.CLOUDFLARE_WORKERS_SUBDOMAIN }}
+        run: |
+          set -euo pipefail
+          [[ "$CLOUDFLARE_WORKERS_SUBDOMAIN" =~ ^[a-z0-9][a-z0-9-]*$ ]]
+          for site in pie esperanto toki solresol; do
+            base="https://word-garden-${site}-canary.${CLOUDFLARE_WORKERS_SUBDOMAIN}.workers.dev"
+            python scripts/verify_cloudflare.py "$site" "$base" --canary
+          done
+      - name: Record separate verification requirement
+        if: inputs.publish_canaries && !inputs.verify_public_http
+        run: |
+          echo '::warning::Uploaded canaries only. Public endpoint verification was explicitly deferred; do not use this run as cutover approval.'
+          echo '### Uploaded canaries only: public endpoint verification still required.' >> "$GITHUB_STEP_SUMMARY"
