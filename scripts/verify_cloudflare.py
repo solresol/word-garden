@@ -19,7 +19,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def fetch(base: str, path: str, allowed_types: set[str], expected_status: int = 200, noindex: bool = False) -> bytes:
+def fetch(base: str, path: str, allowed_types: set[str], expected_status: int = 200, noindex: bool | None = None) -> bytes:
     opener = urllib.request.build_opener(NoRedirect())
     # Cloudflare's workers.dev integrity check rejects some default library agents.
     # Identify this automated verifier truthfully; do not impersonate a browser.
@@ -39,8 +39,10 @@ def fetch(base: str, path: str, allowed_types: set[str], expected_status: int = 
         media_type = response.headers.get_content_type()
         if media_type not in allowed_types:
             raise ValueError(f"{path}: expected one of {allowed_types}, got {media_type}")
-        if noindex and "noindex" not in response.headers.get("X-Robots-Tag", "").lower():
-            raise ValueError(f"{path}: canary must not be indexed")
+        if noindex is not None:
+            prevented = "noindex" in response.headers.get("X-Robots-Tag", "").lower()
+            if noindex != prevented:
+                raise ValueError(f"{path}: expected {'non-indexable canary' if noindex else 'indexable production'} headers")
         return response.read()
 
 

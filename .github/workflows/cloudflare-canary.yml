@@ -13,6 +13,11 @@ on:
         required: true
         type: boolean
         default: true
+      production_headers:
+        description: "Prepare indexable static content for route cutover; only before production activation"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -36,11 +41,17 @@ jobs:
       - name: Install Graphviz
         run: sudo apt-get update && sudo apt-get install -y graphviz
       - name: Test, build and verify generated files
+        env:
+          PRODUCTION_HEADERS: ${{ inputs.production_headers }}
         run: |
           python -m unittest discover -s tests -v
           python scripts/build.py --today "$(TZ=Australia/Sydney date +%F)"
           python scripts/verify.py dist
-          python scripts/prepare_cloudflare.py dist
+          if [ "$PRODUCTION_HEADERS" = true ]; then
+            python scripts/prepare_cloudflare.py dist --production
+          else
+            python scripts/prepare_cloudflare.py dist
+          fi
       - name: Install pinned Wrangler
         run: npm install --prefix "$RUNNER_TEMP/word-garden-wrangler" --no-audit --no-fund wrangler@4.177.0
       - name: Validate static-asset configs without Cloudflare access
@@ -57,8 +68,10 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.WORD_GARDEN_CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_WORKERS_SUBDOMAIN: ${{ vars.CLOUDFLARE_WORKERS_SUBDOMAIN }}
           WRANGLER_SEND_METRICS: "false"
+          PRODUCTION_ACTIVE: ${{ vars.WORD_GARDEN_PRODUCTION_ACTIVE }}
         run: |
           set -euo pipefail
+          test "$PRODUCTION_ACTIVE" != true
           test "$GITHUB_REF" = "refs/heads/main"
           test -n "$CLOUDFLARE_ACCOUNT_ID"
           test -n "$CLOUDFLARE_API_TOKEN"
@@ -70,12 +83,17 @@ jobs:
         if: inputs.publish_canaries && inputs.verify_public_http
         env:
           CLOUDFLARE_WORKERS_SUBDOMAIN: ${{ vars.CLOUDFLARE_WORKERS_SUBDOMAIN }}
+          PRODUCTION_HEADERS: ${{ inputs.production_headers }}
         run: |
           set -euo pipefail
           [[ "$CLOUDFLARE_WORKERS_SUBDOMAIN" =~ ^[a-z0-9][a-z0-9-]*$ ]]
           for site in pie esperanto toki solresol; do
             base="https://word-garden-${site}-canary.${CLOUDFLARE_WORKERS_SUBDOMAIN}.workers.dev"
-            python scripts/verify_cloudflare.py "$site" "$base" --canary
+            if [ "$PRODUCTION_HEADERS" = true ]; then
+              python scripts/verify_cloudflare.py "$site" "$base"
+            else
+              python scripts/verify_cloudflare.py "$site" "$base" --canary
+            fi
           done
       - name: Record separate verification requirement
         if: inputs.publish_canaries && !inputs.verify_public_http

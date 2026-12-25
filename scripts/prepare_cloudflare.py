@@ -15,7 +15,7 @@ FREE_FILE_LIMIT = 20_000
 FREE_ASSET_LIMIT = 25 * 1024 * 1024
 
 
-def prepare(dist: Path) -> dict:
+def prepare(dist: Path, *, production: bool = False) -> dict:
     errors = verify(dist)
     if errors:
         raise ValueError("\n".join(errors))
@@ -39,7 +39,7 @@ def prepare(dist: Path) -> dict:
         for path in site.rglob("*"):
             if path.is_symlink() or any(part.startswith(".") for part in path.relative_to(site).parts):
                 raise ValueError(f"{key}: unexpected hidden file or symlink {path}")
-        headers = (CONFIG_DIR / "canary.headers").read_text(encoding="utf-8")
+        headers = (CONFIG_DIR / ("production.headers" if production else "canary.headers")).read_text(encoding="utf-8")
         (site / "_headers").write_text(headers, encoding="utf-8")
         # Do not include Cloudflare's control file as a served asset in the limit calculation.
         files = [p for p in site.rglob("*") if p.is_file() and p.name != "_headers"]
@@ -63,5 +63,6 @@ def prepare(dist: Path) -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("dist", type=Path, nargs="?", default=ROOT / "dist")
+    parser.add_argument("--production", action="store_true", help="use indexable production headers")
     args = parser.parse_args()
-    print(json.dumps(prepare(args.dist.resolve()), indent=2, ensure_ascii=False))
+    print(json.dumps(prepare(args.dist.resolve(), production=args.production), indent=2, ensure_ascii=False))

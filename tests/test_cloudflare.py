@@ -34,6 +34,17 @@ class CloudflarePreparationTests(unittest.TestCase):
                     self.assertIn("noindex", (dist / site / "_headers").read_text())
                     self.assertEqual(result["build"]["site"], site)
 
+    def test_production_headers_keep_mime_without_noindex(self):
+        with tempfile.TemporaryDirectory() as directory:
+            dist = Path(directory) / "dist"
+            build.build(dist, date(2026, 12, 25))
+            prepare_cloudflare.prepare(dist, production=True)
+            for key in build.SITE_KEYS:
+                headers = (dist / key / "_headers").read_text()
+                self.assertNotIn("noindex", headers)
+                self.assertIn("Content-Type: application/rss+xml", headers)
+                self.assertIn("X-Content-Type-Options: nosniff", headers)
+
     def test_hidden_files_are_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             dist = Path(directory) / "dist"
