@@ -539,6 +539,246 @@
           "url": "https://www.ifost.org.au/~gregb/solresol/sorsoeng.htm"
         }
       ]
+    },
+    {
+      "slug": "dorela",
+      "headword": "dorela",
+      "game": "dorela",
+      "pronunciation": "do · re · la · three notes · 1–2–6",
+      "meanings": [
+        "year"
+      ],
+      "lede": "The calendar changes with the third note: do–re–la is a year, while do–re–mi is a day.",
+      "notes": [
+        "do",
+        "re",
+        "la"
+      ],
+      "origin": {
+        "source_language": "Assigned Solresol vocabulary",
+        "source_word": "do · re · la",
+        "note": "Gajewski assigns drl to l’année, year. Expanded spelling gives dorela.",
+        "comparisons": [
+          "1 · 2 · 6"
+        ]
+      },
+      "sentence": {
+        "original": "Mila la dorela.",
+        "gloss": "behold the year",
+        "translation": "Here is the year.",
+        "note": "A newly assembled teaching phrase for pointing to a calendar year. Mila expands ml, “voici, voilà”; the phrase is not quoted from Gajewski."
+      },
+      "source_note": "Gajewski’s time group gives drl for l’année. Read each initial in order: d + r + l. The note assignment supplies the word; it is not a borrowing from French année.",
+      "sources": [
+        {
+          "title": "Boleslas Gajewski: Grammaire du Solrésol (1902), French text",
+          "url": "https://datapacrat.com/True/LANG/SOLRESOL/SOLRESOL.HTM"
+        },
+        {
+          "title": "Gajewski: word groups, French text, page 6",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Grammaire_du_Solresol.pdf#page=6"
+        }
+      ]
+    },
+    {
+      "slug": "doremi",
+      "headword": "doremi",
+      "game": "doremi",
+      "pronunciation": "do · re · mi · three notes · 1–2–3",
+      "meanings": [
+        "day"
+      ],
+      "lede": "A familiar three-note ascent is also a calendar word. In Solresol its meaning comes from the vocabulary assignment.",
+      "notes": [
+        "do",
+        "re",
+        "mi"
+      ],
+      "origin": {
+        "source_language": "Assigned Solresol vocabulary",
+        "source_word": "do · re · mi",
+        "note": "The historical assignment is drm, day. The sequence contains mi, not la as in dorela.",
+        "comparisons": [
+          "1 · 2 · 3"
+        ]
+      },
+      "sentence": {
+        "original": "Mila la doremi.",
+        "gloss": "behold the day",
+        "translation": "Here is the day.",
+        "note": "A new teaching phrase for indicating a day on a calendar. The spelling expands the documented initials ml, l and drm; it is not a historical sentence quotation."
+      },
+      "source_note": "The French word group glosses drm with jour and journée. The display’s C-major pitches are a convenient rendering of do–re–mi, not a requirement for absolute pitch in the language.",
+      "sources": [
+        {
+          "title": "Boleslas Gajewski: Grammaire du Solrésol (1902), French text",
+          "url": "https://datapacrat.com/True/LANG/SOLRESOL/SOLRESOL.HTM"
+        },
+        {
+          "title": "Gajewski: word groups, French text, page 6",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Grammaire_du_Solresol.pdf#page=6"
+        }
+      ]
+    },
+    {
+      "slug": "dosolre",
+      "headword": "dosolre",
+      "game": "dosolre",
+      "pronunciation": "do · sol · re · three notes · 1–5–2",
+      "meanings": [
+        "to eat"
+      ],
+      "lede": "The food group shares do–sol at the front. Its last note distinguishes eating from drinking and from the food itself.",
+      "notes": [
+        "do",
+        "sol",
+        "re"
+      ],
+      "origin": {
+        "source_language": "Assigned Solresol vocabulary",
+        "source_word": "do · sol · re",
+        "note": "Gajewski assigns dsor to manger, to eat. This is a planned sequence, not an inherited verb.",
+        "comparisons": [
+          "1 · 5 · 2"
+        ]
+      },
+      "sentence": {
+        "original": "Dore dosolre dosolmi.",
+        "gloss": "I eat bread",
+        "translation": "I eat bread.",
+        "note": "A newly assembled teaching sentence using Gajewski’s food vocabulary. Dore is the subject, followed by the verb and the food; the unmarked verb is read in the present."
+      },
+      "source_note": "In the French group dsor means manger. The middle abbreviation so stands for sol: d + so + r makes three syllables, not four.",
+      "sources": [
+        {
+          "title": "Boleslas Gajewski: Grammaire du Solrésol (1902), French text",
+          "url": "https://datapacrat.com/True/LANG/SOLRESOL/SOLRESOL.HTM"
+        },
+        {
+          "title": "Gajewski: word groups, French text, page 6",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Grammaire_du_Solresol.pdf#page=6"
+        }
+      ]
+    },
+    {
+      "slug": "dosolla",
+      "headword": "dosolla",
+      "game": "dosolla",
+      "pronunciation": "do · sol · la · three notes · 1–5–6",
+      "meanings": [
+        "to drink"
+      ],
+      "lede": "Two neighbouring l letters hide a word boundary inside the spelling: sol ends just before la begins.",
+      "notes": [
+        "do",
+        "sol",
+        "la"
+      ],
+      "origin": {
+        "source_language": "Assigned Solresol vocabulary",
+        "source_word": "do · sol · la",
+        "note": "The assigned verb is dsol, to drink. Full note names yield do–sol–la.",
+        "comparisons": [
+          "1 · 5 · 6"
+        ]
+      },
+      "sentence": {
+        "original": "Domi dosolla dosolsi.",
+        "gloss": "you drink water",
+        "translation": "You drink water.",
+        "note": "This teaching sentence is newly composed from the recorded pronoun and food-group words. Dosolla expands d + so + l; the two written l letters are retained."
+      },
+      "source_note": "Gajewski’s dsol is boire. Spelling out sol and la produces dosolla, not dosola; the notes array preserves both syllables independently for the score and playback.",
+      "sources": [
+        {
+          "title": "Boleslas Gajewski: Grammaire du Solrésol (1902), French text",
+          "url": "https://datapacrat.com/True/LANG/SOLRESOL/SOLRESOL.HTM"
+        },
+        {
+          "title": "Gajewski: word groups, French text, page 6",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Grammaire_du_Solresol.pdf#page=6"
+        }
+      ]
+    },
+    {
+      "slug": "dosolmi",
+      "headword": "dosolmi",
+      "game": "dosolmi",
+      "pronunciation": "do · sol · mi · three notes · 1–5–3",
+      "meanings": [
+        "bread"
+      ],
+      "lede": "Bread gets three notes, and an adjective can follow it. No extra syllable is needed to turn it into something tasty.",
+      "notes": [
+        "do",
+        "sol",
+        "mi"
+      ],
+      "origin": {
+        "source_language": "Assigned Solresol vocabulary",
+        "source_word": "do · sol · mi",
+        "note": "Gajewski’s food group assigns dsom to bread. The mi ending distinguishes it from the neighbouring water word.",
+        "comparisons": [
+          "1 · 5 · 3"
+        ]
+      },
+      "sentence": {
+        "original": "Mila dosolmi fala.",
+        "gloss": "behold bread good",
+        "translation": "Here is good bread.",
+        "note": "A newly assembled teaching phrase. Fala follows the noun, following Gajewski’s adjective order; omitting a partitive word matches his treatment of an unspecified quantity."
+      },
+      "source_note": "The French source gives dsom as du pain. Its partitive rule explains why this example has no separate equivalent of English “some”. The phrase itself is editorial, not a quotation.",
+      "sources": [
+        {
+          "title": "Boleslas Gajewski: Grammaire du Solrésol (1902), French text",
+          "url": "https://datapacrat.com/True/LANG/SOLRESOL/SOLRESOL.HTM"
+        },
+        {
+          "title": "Gajewski: word groups, French text, page 6",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Grammaire_du_Solresol.pdf#page=6"
+        }
+      ]
+    },
+    {
+      "slug": "dosolsi",
+      "headword": "dosolsi",
+      "game": "dosolsi",
+      "pronunciation": "do · sol · si · three notes · 1–5–7",
+      "meanings": [
+        "water"
+      ],
+      "lede": "Sol and si need different abbreviations. The tiny o in so keeps a glass of water from becoming a spelling puzzle.",
+      "notes": [
+        "do",
+        "sol",
+        "si"
+      ],
+      "origin": {
+        "source_language": "Assigned Solresol vocabulary",
+        "source_word": "do · sol · si",
+        "note": "The historical assignment dsos expands to do–sol–si. Its French gloss identifies the meaning, not a French donor.",
+        "comparisons": [
+          "1 · 5 · 7"
+        ]
+      },
+      "sentence": {
+        "original": "Dore do dosolla dosolsi.",
+        "gloss": "I NEG drink water",
+        "translation": "I do not drink water.",
+        "note": "A newly written teaching sentence, not dietary advice: it practises do before the verb. The final word expands d + so + s, using sol and si separately."
+      },
+      "source_note": "Gajewski lists dsos as de l’eau. The single-syllable negative do is a separate word in the example; pauses preserve the division between it and dosolla.",
+      "sources": [
+        {
+          "title": "Boleslas Gajewski: Grammaire du Solrésol (1902), French text",
+          "url": "https://datapacrat.com/True/LANG/SOLRESOL/SOLRESOL.HTM"
+        },
+        {
+          "title": "Gajewski: word groups, French text, page 6",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Grammaire_du_Solresol.pdf#page=6"
+        }
+      ]
     }
   ]
 }

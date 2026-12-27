@@ -725,6 +725,438 @@
           "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European%2Fb%CA%B0er-"
         }
       ]
+    },
+    {
+      "slug": "h2ewsos",
+      "headword": "*h₂éwsōs",
+      "game": "hewsos",
+      "pronunciation": "reconstructed *h₂éwsōs · accented é, long ō · feminine noun, nominative singular",
+      "meanings": [
+        "dawn"
+      ],
+      "lede": "Greek ēṓs and Latin aurōra greet the same part of the day. English later borrowed the Latin word; it did not inherit aurora through Germanic.",
+      "lineages": [
+        {
+          "branch": "Greek",
+          "route": [
+            "Proto-Hellenic *auhṓs",
+            "Ancient Greek ἠώς (ēṓs)"
+          ],
+          "gloss": "dawn"
+        },
+        {
+          "branch": "Italic; later borrowed into English",
+          "route": [
+            "Proto-Italic *auzōs",
+            "Latin aurōra (extended stem)",
+            "English aurora (learned borrowing)"
+          ],
+          "gloss": "dawn; in English also a polar light display"
+        }
+      ],
+      "kerfuffle": {
+        "left": "ēṓs",
+        "right": "aurora",
+        "note": "The Greek word and the Latin source of aurora are cousins. English aurora is a borrowing from that Latin branch."
+      },
+      "sentence": {
+        "original": "*h₂éwsōs *h₁ésti.",
+        "gloss": "dawn-NOM.SG be-PRS-3SG",
+        "translation": "It is dawn.",
+        "note": "A pedagogical reconstruction combining the dawn noun with *h₁és-ti. The English dummy subject “it” has no separate word here; this is a classroom clause, not an attested dawn invocation."
+      },
+      "source_note": "Ginevra’s lecture connects the Greek and Latin dawn words. This selective diagram includes the reconstructed Greek and Italic stages; Latin adds an ā-stem extension. Accent and laryngeals are reconstructions, and details of that extension vary by analysis.",
+      "sources": [
+        {
+          "title": "Riccardo Ginevra: Indo-European Mythology and Poetics, Dawn (slide 10)",
+          "url": "https://unipv-larl.github.io/6th-Pavia-International-Summer-School-for-Indo-European-Linguistics/poetics6.pdf#page=10"
+        },
+        {
+          "title": "Wiktionary: *h₂éwsōs, reconstruction and bibliography",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%82%C3%A9ws%C5%8Ds"
+        },
+        {
+          "title": "Wiktionary: Reconstruction:Proto-Hellenic/auhṓs",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Hellenic/auh%E1%B9%93s"
+        },
+        {
+          "title": "Wiktionary: ἠώς",
+          "url": "https://en.wiktionary.org/wiki/%E1%BC%A0%CF%8E%CF%82"
+        },
+        {
+          "title": "Wiktionary: Reconstruction:Proto-Italic/auzōs",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/auz%C5%8Ds"
+        },
+        {
+          "title": "Wiktionary: aurora",
+          "url": "https://en.wiktionary.org/wiki/aurora"
+        },
+        {
+          "title": "Wiktionary: *h₁es-, reconstruction and bibliography",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81es-"
+        }
+      ]
+    },
+    {
+      "slug": "nokwts",
+      "headword": "*nókʷts",
+      "game": "nokwts",
+      "pronunciation": "reconstructed *nókʷts · rounded kʷ · feminine noun, nominative singular",
+      "meanings": [
+        "night"
+      ],
+      "lede": "The silent letters in English night hide an older consonant cluster. Latin nox belongs to the same family, on a different branch.",
+      "lineages": [
+        {
+          "branch": "Germanic",
+          "route": [
+            "Proto-Germanic *nahts",
+            "Proto-West Germanic *naht",
+            "Old English niht",
+            "Middle English night",
+            "English night"
+          ],
+          "gloss": "night"
+        },
+        {
+          "branch": "Italic",
+          "route": [
+            "Proto-Italic *nokts",
+            "Latin nox"
+          ],
+          "gloss": "night"
+        }
+      ],
+      "kerfuffle": {
+        "left": "night",
+        "right": "nox",
+        "note": "English gh is silent today. Compare the older forms in the diagram before deciding that night and nox have little in common."
+      },
+      "sentence": {
+        "original": "*nókʷts *h₁ésti.",
+        "gloss": "night-NOM.SG be-PRS-3SG",
+        "translation": "It is night.",
+        "note": "This pedagogical reconstruction uses the nominative noun as a predicate with *h₁és-ti. It illustrates a night statement without claiming to recover an ancient speaker’s wording."
+      },
+      "source_note": "The English and Latin paths are selected from a much wider family. The noun is conventionally reconstructed with an o-grade nominative; proposals about its deeper derivation and the relation of night to dusk remain debated.",
+      "sources": [
+        {
+          "title": "Wiktionary: *nókʷts, reconstruction and bibliography",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/n%C3%B3k%CA%B7ts"
+        },
+        {
+          "title": "Wiktionary: Reconstruction:Proto-Germanic/nahts",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/nahts"
+        },
+        {
+          "title": "Wiktionary: night",
+          "url": "https://en.wiktionary.org/wiki/night"
+        },
+        {
+          "title": "Wiktionary: Reconstruction:Proto-Italic/nokts",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/nokts"
+        },
+        {
+          "title": "Wiktionary: nox",
+          "url": "https://en.wiktionary.org/wiki/nox"
+        },
+        {
+          "title": "Wiktionary: *h₁es-, reconstruction and bibliography",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81es-"
+        }
+      ]
+    },
+    {
+      "slug": "bhreh2ter",
+      "headword": "*bʰréh₂tēr",
+      "game": "bhrehter",
+      "pronunciation": "reconstructed *bʰréh₂tēr · voiced aspirated bʰ · masculine kinship noun",
+      "meanings": [
+        "brother"
+      ],
+      "lede": "English brother and Latin frāter are family members in two senses. Their first consonants changed differently on the Germanic and Italic branches.",
+      "lineages": [
+        {
+          "branch": "Germanic",
+          "route": [
+            "Proto-Germanic *brōþēr",
+            "Proto-West Germanic *brōþer",
+            "Old English brōþor",
+            "Middle English brother",
+            "English brother"
+          ],
+          "gloss": "brother"
+        },
+        {
+          "branch": "Italic",
+          "route": [
+            "Proto-Italic *frātēr",
+            "Latin frāter"
+          ],
+          "gloss": "brother"
+        }
+      ],
+      "kerfuffle": {
+        "left": "brother",
+        "right": "frāter",
+        "note": "The b of brother and f of frāter reflect different histories of reconstructed *bʰ. A shared meaning alone would not establish that relationship."
+      },
+      "sentence": {
+        "original": "*bʰréh₂tēr *h₁édti.",
+        "gloss": "brother-NOM.SG eat-PRS-3SG",
+        "translation": "The brother eats.",
+        "note": "A newly assembled pedagogical reconstruction. The noun is the subject of an athematic present, *h₁éd-ti; no food object is specified."
+      },
+      "source_note": "This selective comparison follows the inherited English route and the Latin noun through Proto-Italic. The kinship word is securely comparable, but attempts to explain it as a compound or as “bearer” are not treated as established etymology.",
+      "sources": [
+        {
+          "title": "American Heritage: Indo-European root bhrāter-",
+          "url": "https://www.ahdictionary.com/word/indoeurop.html#bhrāter-"
+        },
+        {
+          "title": "Wiktionary: *bʰréh₂tēr, reconstruction and bibliography",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/b%CA%B0r%C3%A9h%E2%82%82t%C4%93r"
+        },
+        {
+          "title": "Wiktionary: Reconstruction:Proto-Germanic/brōþēr",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/br%C5%8D%C3%BE%C4%93r"
+        },
+        {
+          "title": "Wiktionary: brother",
+          "url": "https://en.wiktionary.org/wiki/brother"
+        },
+        {
+          "title": "Wiktionary: Reconstruction:Proto-Italic/frātēr",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/fr%C4%81t%C4%93r"
+        },
+        {
+          "title": "Wiktionary: frater",
+          "url": "https://en.wiktionary.org/wiki/frater"
+        },
+        {
+          "title": "Wiktionary: *h₁ed-, reconstruction and bibliography",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81ed-"
+        }
+      ]
+    },
+    {
+      "slug": "h3donts",
+      "headword": "*h₃dónts",
+      "game": "hdonts",
+      "pronunciation": "reconstructed *h₃dónts · accented ó · masculine noun, nominative singular",
+      "meanings": [
+        "tooth"
+      ],
+      "lede": "English tooth and Latin dēns look less alike than their histories suggest. Latin’s other case forms expose the stem dent-.",
+      "lineages": [
+        {
+          "branch": "Germanic",
+          "route": [
+            "Proto-Germanic *tanþs",
+            "Proto-West Germanic *tanþ",
+            "Old English tōþ",
+            "Middle English toth",
+            "English tooth"
+          ],
+          "gloss": "tooth"
+        },
+        {
+          "branch": "Italic, with a different stem grade",
+          "route": [
+            "Proto-Italic *dents",
+            "Latin dēns (stem dent-)"
+          ],
+          "gloss": "tooth"
+        }
+      ],
+      "kerfuffle": {
+        "left": "tooth",
+        "right": "dēns",
+        "note": "Latin keeps d where the Germanic branch has t. Latin dent- is the stem behind many familiar dental words; it is not an English ancestor of tooth."
+      },
+      "sentence": {
+        "original": "*h₃dónts *néwos *h₁ésti.",
+        "gloss": "tooth-NOM.SG new-NOM.SG.M be-PRS-3SG",
+        "translation": "The tooth is new.",
+        "note": "A pedagogical reconstruction imagining a newly grown tooth. The adjective agrees with the masculine noun; both stand in the nominative."
+      },
+      "source_note": "The diagram selects the tooth and dēns routes. Sources differ over the initial laryngeal: *h₁dónts is also used, while this entry follows *h₃dónts. Its proposed participial history is an analysis, not an attested description of a tooth.",
+      "sources": [
+        {
+          "title": "Wiktionary: *h₃dónts, reconstruction and bibliography",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%83d%C3%B3nts"
+        },
+        {
+          "title": "American Heritage: Indo-European root dent-",
+          "url": "https://www.ahdictionary.com/word/indoeurop.html#dent-"
+        },
+        {
+          "title": "Wiktionary: Reconstruction:Proto-Germanic/tanþs",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/tan%C3%BEs"
+        },
+        {
+          "title": "Wiktionary: tooth",
+          "url": "https://en.wiktionary.org/wiki/tooth"
+        },
+        {
+          "title": "Wiktionary: Reconstruction:Proto-Italic/dents",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/dents"
+        },
+        {
+          "title": "Wiktionary: dens",
+          "url": "https://en.wiktionary.org/wiki/dens"
+        },
+        {
+          "title": "Wiktionary: *néwos, reconstruction and bibliography",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/n%C3%A9wos"
+        },
+        {
+          "title": "Wiktionary: *h₁es-, reconstruction and bibliography",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81es-"
+        }
+      ]
+    },
+    {
+      "slug": "nebhos",
+      "headword": "*nébʰos",
+      "game": "nebhos",
+      "pronunciation": "reconstructed *nébʰos · voiced aspirated bʰ · neuter s-stem noun",
+      "meanings": [
+        "cloud",
+        "mist"
+      ],
+      "lede": "A cloud word can reach astronomy by borrowing. English nebula comes from Latin; Greek néphos preserves a different formation from the same root.",
+      "lineages": [
+        {
+          "branch": "Greek",
+          "route": [
+            "Proto-Hellenic *népʰos",
+            "Ancient Greek νέφος (néphos)"
+          ],
+          "gloss": "cloud"
+        },
+        {
+          "branch": "Related suffixed formation; learned English loan",
+          "route": [
+            "Related stem *nebʰ-el-ā-",
+            "Proto-Italic *neβelā",
+            "Latin nebula",
+            "English nebula (learned borrowing)"
+          ],
+          "gloss": "mist or cloud; an astronomical cloud in English"
+        }
+      ],
+      "kerfuffle": {
+        "left": "néphos",
+        "right": "nebula",
+        "note": "The extra syllable in nebula belongs to a different formation. The comparison is between related stems, not a rule that every Greek ph becomes Latin b."
+      },
+      "sentence": {
+        "original": "*nébʰos *wódr̥ *bʰéreti.",
+        "gloss": "cloud-NOM.SG water-ACC.SG carry-PRS-3SG",
+        "translation": "The cloud carries water.",
+        "note": "A pedagogical reconstruction using a thematic present of *bʰer-. The neuter water noun has the same nominative and accusative form; its object role comes from the clause."
+      },
+      "source_note": "The selective diagram distinguishes the Greek s-stem from a related suffixed formation behind Latin nebula. The latter shares the root rather than preserving the noun’s ending unchanged. English nebula is a learned Latin loan.",
+      "sources": [
+        {
+          "title": "American Heritage: Indo-European root nebh-",
+          "url": "https://www.ahdictionary.com/word/indoeurop.html#nebh-"
+        },
+        {
+          "title": "Wiktionary: *nébʰos, reconstruction and bibliography",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/n%C3%A9b%CA%B0os"
+        },
+        {
+          "title": "Wiktionary: Reconstruction:Proto-Hellenic/népʰos",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Hellenic/n%C3%A9p%CA%B0os"
+        },
+        {
+          "title": "Wiktionary: νέφος",
+          "url": "https://en.wiktionary.org/wiki/%CE%BD%CE%AD%CF%86%CE%BF%CF%82"
+        },
+        {
+          "title": "Wiktionary: nebula",
+          "url": "https://en.wiktionary.org/wiki/nebula"
+        },
+        {
+          "title": "Wiktionary: *wódr̥, reconstruction and bibliography",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/w%C3%B3dr%CC%A5"
+        },
+        {
+          "title": "Wiktionary: *bʰer-, reconstruction and bibliography",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/b%CA%B0er-"
+        }
+      ]
+    },
+    {
+      "slug": "treyes",
+      "headword": "*tréyes",
+      "game": "treyes",
+      "pronunciation": "reconstructed *tréyes · accented é · cardinal numeral, masculine nominative plural",
+      "meanings": [
+        "three"
+      ],
+      "lede": "Three is a small number with a long paper trail. The t in Latin trēs and the th in English three belong to the familiar Italic–Germanic contrast.",
+      "lineages": [
+        {
+          "branch": "Germanic",
+          "route": [
+            "Proto-Germanic *þrīz",
+            "Proto-West Germanic *þrīʀ",
+            "Old English þrī",
+            "Middle English thre",
+            "English three"
+          ],
+          "gloss": "three"
+        },
+        {
+          "branch": "Italic",
+          "route": [
+            "Proto-Italic *trēs",
+            "Latin trēs"
+          ],
+          "gloss": "three"
+        }
+      ],
+      "kerfuffle": {
+        "left": "three",
+        "right": "trēs",
+        "note": "Both count to the same number, but English has th where Latin has t. The intermediate forms show that the resemblance is inherited."
+      },
+      "sentence": {
+        "original": "*tréyes *h₁sénti.",
+        "gloss": "three-NOM.PL.M be-PRS-3PL",
+        "translation": "There are three of them.",
+        "note": "This pedagogical reconstruction uses the numeral substantivally, with an understood masculine group. The plural verb *h₁s-énti contrasts with singular *h₁és-ti."
+      },
+      "source_note": "Only the English and Latin branches are shown. *Tréyes is an inflected numeral, not an unchanging counting syllable: the reconstructed feminine and neuter forms differ. The diagram follows the masculine forms.",
+      "sources": [
+        {
+          "title": "Wiktionary: *tréyes, reconstruction and bibliography",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/tr%C3%A9yes"
+        },
+        {
+          "title": "Wiktionary: Reconstruction:Proto-Germanic/þrīz",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/%C3%BEr%C4%ABz"
+        },
+        {
+          "title": "Wiktionary: three",
+          "url": "https://en.wiktionary.org/wiki/three"
+        },
+        {
+          "title": "Wiktionary: Reconstruction:Proto-Italic/trēs",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Italic/tr%C4%93s"
+        },
+        {
+          "title": "Wiktionary: tres",
+          "url": "https://en.wiktionary.org/wiki/tres"
+        },
+        {
+          "title": "Wiktionary: *h₁es-, reconstruction and bibliography",
+          "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/h%E2%82%81es-"
+        }
+      ]
     }
   ]
 }

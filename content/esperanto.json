@@ -447,6 +447,256 @@
           "url": "https://en.wiktionary.org/wiki/skribi#Esperanto"
         }
       ]
+    },
+    {
+      "slug": "stelo",
+      "headword": "stelo",
+      "game": "stelo",
+      "pronunciation": "STE-lo · /ˈstelo/ · noun",
+      "meanings": [
+        "star"
+      ],
+      "lede": "One stelo, many steloj: the same regular ending works for a paper star and a distant sun.",
+      "origin": {
+        "source_language": "Italian and Latin comparisons",
+        "source_word": "stella",
+        "note": "Compare Italian stella and Latin stella. The cited comparison list does not justify choosing one as the sole immediate source.",
+        "comparisons": [
+          "Italian stella",
+          "Latin stella"
+        ]
+      },
+      "sentence": {
+        "original": "Mi desegnas verdan stelon.",
+        "gloss": "I draw-PRS green-ADJ-ACC star-ACC",
+        "translation": "I draw a green star.",
+        "note": "An original teaching sentence. Verdan agrees with stelon, and both take -n as parts of the direct object."
+      },
+      "source_note": "The Fundamento supplies the star sense; ReVo also records a pointed star figure. Rajki lists Italian and Latin comparisons without establishing a uniquely identifiable immediate donor.",
+      "sources": [
+        {
+          "title": "Zamenhof: Fundamento, Universala Vortaro",
+          "url": "https://www.akademio-de-esperanto.org/fundamento/universala_vortaro.html"
+        },
+        {
+          "title": "Reta Vortaro: stel-",
+          "url": "https://www.retavortaro.de/revo/art/stel.html"
+        },
+        {
+          "title": "Andras Rajki: Etimologia Vortaro de Esperanto (2006), p. 88",
+          "url": "https://reto.cn/download/etimologio/etimologia_vortaro.pdf#page=88"
+        }
+      ]
+    },
+    {
+      "slug": "fenestro",
+      "headword": "fenestro",
+      "game": "fenestro",
+      "pronunciation": "fe-NES-tro · /feˈnestro/ · noun",
+      "meanings": [
+        "window"
+      ],
+      "lede": "Fenestro lets some light into a sentence. Its familiar shape is shared by several European models.",
+      "origin": {
+        "source_language": "European comparisons",
+        "source_word": "Fenster · finestra · fenestra",
+        "note": "The documented comparisons include German Fenster, Italian finestra and Latin fenestra; Rajki also lists Yiddish fenster.",
+        "comparisons": [
+          "German Fenster",
+          "Italian finestra",
+          "Latin fenestra"
+        ]
+      },
+      "sentence": {
+        "original": "La kato sidas apud la fenestro.",
+        "gloss": "the cat sit-PRS beside the window",
+        "translation": "The cat sits beside the window.",
+        "note": "A teaching example of location. Apud introduces where the cat is sitting; fenestro has no accusative ending here."
+      },
+      "source_note": "ReVo distinguishes the wall opening and the glazed frame. Rajki’s comparison list spans German, Yiddish, Italian and Latin, so this card does not infer one donor from the spelling.",
+      "sources": [
+        {
+          "title": "Zamenhof: Fundamento, Universala Vortaro",
+          "url": "https://www.akademio-de-esperanto.org/fundamento/universala_vortaro.html"
+        },
+        {
+          "title": "Reta Vortaro: fenest-",
+          "url": "https://www.retavortaro.de/revo/art/fenest.html"
+        },
+        {
+          "title": "Andras Rajki: Etimologia Vortaro de Esperanto (2006), p. 26",
+          "url": "https://reto.cn/download/etimologio/etimologia_vortaro.pdf#page=26"
+        }
+      ]
+    },
+    {
+      "slug": "nubo",
+      "headword": "nubo",
+      "game": "nubo",
+      "pronunciation": "NU-bo · /ˈnubo/ · noun",
+      "meanings": [
+        "cloud"
+      ],
+      "lede": "A cloud does not have to stay in the sky: Esperanto also uses nubo for a visible mass of smoke or dust.",
+      "origin": {
+        "source_language": "Italian and Latin comparisons",
+        "source_word": "nube · nūbēs",
+        "note": "Rajki compares Italian nube and Latin nūbēs. The Esperanto noun uses the regular ending -o.",
+        "comparisons": [
+          "Italian nube",
+          "Latin nūbēs"
+        ]
+      },
+      "sentence": {
+        "original": "Griza nubo kovras la sunon.",
+        "gloss": "grey-ADJ cloud cover-PRS the sun-ACC",
+        "translation": "A grey cloud covers the sun.",
+        "note": "This teaching sentence contrasts a subject without -n, griza nubo, with a direct object, la sunon."
+      },
+      "source_note": "The ordinary weather sense is fundamental, and ReVo documents figurative extensions. The Italian and Latin forms below are Rajki’s comparisons, not a claim that spelling can determine the immediate donor.",
+      "sources": [
+        {
+          "title": "Zamenhof: Fundamento, Universala Vortaro",
+          "url": "https://www.akademio-de-esperanto.org/fundamento/universala_vortaro.html"
+        },
+        {
+          "title": "Reta Vortaro: nub-",
+          "url": "https://www.retavortaro.de/revo/art/nub.html"
+        },
+        {
+          "title": "Andras Rajki: Etimologia Vortaro de Esperanto (2006), p. 63",
+          "url": "https://reto.cn/download/etimologio/etimologia_vortaro.pdf#page=63"
+        }
+      ]
+    },
+    {
+      "slug": "danki",
+      "headword": "danki",
+      "game": "danki",
+      "pronunciation": "DAN-ki · /ˈdanki/ · verb",
+      "meanings": [
+        "to thank"
+      ],
+      "lede": "Danki names the action; dankon is the compact thank-you. A small change of ending changes the job the word does.",
+      "origin": {
+        "source_language": "German",
+        "source_word": "danken",
+        "note": "The documented German source means to thank. Esperanto replaces its infinitive ending with -i and conjugates the result regularly.",
+        "comparisons": [
+          "German danken"
+        ]
+      },
+      "sentence": {
+        "original": "Ni dankas vin pro la helpo.",
+        "gloss": "we thank-PRS you-ACC for the help",
+        "translation": "We thank you for the help.",
+        "note": "An original teaching example: vin is the person thanked, while pro introduces the reason for the thanks."
+      },
+      "source_note": "Wiktionary identifies German danken as the donor; Rajki also lists other comparisons. ReVo explicitly supports both a person as direct object and a reason introduced by pro.",
+      "sources": [
+        {
+          "title": "Zamenhof: Fundamento, Universala Vortaro",
+          "url": "https://www.akademio-de-esperanto.org/fundamento/universala_vortaro.html"
+        },
+        {
+          "title": "Reta Vortaro: dank-",
+          "url": "https://www.retavortaro.de/revo/art/dank.html"
+        },
+        {
+          "title": "Wiktionary: danki",
+          "url": "https://en.wiktionary.org/wiki/danki"
+        },
+        {
+          "title": "Andras Rajki: Etimologia Vortaro de Esperanto (2006), p. 15",
+          "url": "https://reto.cn/download/etimologio/etimologia_vortaro.pdf#page=15"
+        }
+      ]
+    },
+    {
+      "slug": "vojo",
+      "headword": "vojo",
+      "game": "vojo",
+      "pronunciation": "VO-jo · /ˈvojo/ · noun",
+      "meanings": [
+        "way",
+        "road"
+      ],
+      "lede": "A vojo may be a route across a town or a way of reaching a goal. The noun is more flexible than a strip of pavement.",
+      "origin": {
+        "source_language": "French",
+        "source_word": "voie",
+        "note": "French voie is the documented immediate donor. Esperanto j is pronounced like English y, not like the first sound in judge.",
+        "comparisons": [
+          "French voie"
+        ]
+      },
+      "sentence": {
+        "original": "La vojo iras tra la arbaro.",
+        "gloss": "the road go-PRS through the forest",
+        "translation": "The road goes through the forest.",
+        "note": "A newly written teaching example. Tra describes the route through the forest; arbaro is not a direct object."
+      },
+      "source_note": "Rajki lists French voie, and Wiktionary explicitly identifies the borrowing. ReVo supports the spatial route sense used here as well as wider uses of the word.",
+      "sources": [
+        {
+          "title": "Zamenhof: Fundamento, Universala Vortaro",
+          "url": "https://www.akademio-de-esperanto.org/fundamento/universala_vortaro.html"
+        },
+        {
+          "title": "Reta Vortaro: voj-",
+          "url": "https://www.retavortaro.de/revo/art/voj.html"
+        },
+        {
+          "title": "Andras Rajki: Etimologia Vortaro de Esperanto (2006), p. 101",
+          "url": "https://reto.cn/download/etimologio/etimologia_vortaro.pdf#page=101"
+        },
+        {
+          "title": "Wiktionary: vojo",
+          "url": "https://en.wiktionary.org/wiki/vojo"
+        }
+      ]
+    },
+    {
+      "slug": "floro",
+      "headword": "floro",
+      "game": "floro",
+      "pronunciation": "FLO-ro · /ˈfloro/ · noun",
+      "meanings": [
+        "flower",
+        "bloom"
+      ],
+      "lede": "The garden finally gets a floro. Esperanto can use flor- for the blossom or, with -i, for blooming.",
+      "origin": {
+        "source_language": "International comparisons",
+        "source_word": "fleur · flower · flōrēs",
+        "note": "These are documented comparison forms. Latin flōrēs shows the stem flōr-; the card does not claim a uniquely established immediate donor.",
+        "comparisons": [
+          "French fleur",
+          "English flower",
+          "Latin flōrēs"
+        ]
+      },
+      "sentence": {
+        "original": "La infano donas floron al amiko.",
+        "gloss": "the child give-PRS flower-ACC to friend",
+        "translation": "The child gives a flower to a friend.",
+        "note": "This teaching sentence marks the thing given with -n. Al introduces the recipient without an accusative ending."
+      },
+      "source_note": "The Fundamento records flor- and flor-o. Rajki compares French fleur, English flower and Latin flōrēs; his use of the Latin plural exposes the stem, rather than proving a plural was borrowed unchanged.",
+      "sources": [
+        {
+          "title": "Zamenhof: Fundamento, Universala Vortaro",
+          "url": "https://www.akademio-de-esperanto.org/fundamento/universala_vortaro.html"
+        },
+        {
+          "title": "Reta Vortaro: flor-",
+          "url": "https://www.retavortaro.de/revo/art/flor.html"
+        },
+        {
+          "title": "Andras Rajki: Etimologia Vortaro de Esperanto (2006), p. 27",
+          "url": "https://reto.cn/download/etimologio/etimologia_vortaro.pdf#page=27"
+        }
+      ]
     }
   ]
 }

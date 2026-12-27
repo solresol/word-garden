@@ -414,6 +414,216 @@
           "url": "https://linku.la/words/open"
         }
       ]
+    },
+    {
+      "slug": "kama",
+      "headword": "kama",
+      "game": "kama",
+      "pronunciation": "KA-ma · /ˈkama/ · content word",
+      "meanings": [
+        "to arrive",
+        "to become"
+      ],
+      "lede": "Kama brings arrival and change into the same small word. Arriving at a place and becoming something are related uses, not identical constructions.",
+      "origin": {
+        "source_language": "Tok Pisin",
+        "source_word": "kamap",
+        "note": "Linku documents kamap as the donor, with senses including arriving, happening and becoming.",
+        "comparisons": [
+          "Tok Pisin kamap"
+        ]
+      },
+      "sentence": {
+        "original": "jan pona mi li kama.",
+        "gloss": "person good my PRED arrive",
+        "translation": "My friend arrives.",
+        "note": "An original teaching sentence. Jan pona mi is literally “my good person”, read here as “my friend”; it is a contextual phrase. This subject takes li."
+      },
+      "source_note": "Linku identifies Tok Pisin kamap and records both arrival and preverb uses. This example chooses the main-predicate arrival sense.",
+      "sources": [
+        {
+          "title": "Linku: kama, meanings and documented origin",
+          "url": "https://linku.la/words/kama"
+        }
+      ]
+    },
+    {
+      "slug": "sona",
+      "headword": "sona",
+      "game": "sona",
+      "pronunciation": "SO-na · /ˈsona/ · content word",
+      "meanings": [
+        "knowledge",
+        "to know",
+        "to know how to"
+      ],
+      "lede": "Sona can introduce a skill as well as name knowledge. In a short sentence, knowing how and knowing a fact need different constructions.",
+      "origin": {
+        "source_language": "Georgian",
+        "source_word": "ცოდნა (codna)",
+        "note": "The recorded donor is the Georgian word for knowledge. The modern Toki Pona word is also usable as a predicate and preverb.",
+        "comparisons": [
+          "Georgian ცოდნა (codna)"
+        ]
+      },
+      "sentence": {
+        "original": "mi sona pali e tomo.",
+        "gloss": "I know.how.to build OBJ building",
+        "translation": "I know how to build a house.",
+        "note": "A teaching example with sona as a preverb before pali. E introduces what is built; plain mi does not take li."
+      },
+      "source_note": "Linku gives Georgian ცოდნა as the source and distinguishes ordinary knowing from the preverb “know how to”. The sentence demonstrates the latter.",
+      "sources": [
+        {
+          "title": "Linku: sona, meanings and documented origin",
+          "url": "https://linku.la/words/sona"
+        },
+        {
+          "title": "Linku: pali, meanings and documented origin",
+          "url": "https://linku.la/words/pali"
+        },
+        {
+          "title": "Linku: tomo, meanings and documented origin",
+          "url": "https://linku.la/words/tomo"
+        }
+      ]
+    },
+    {
+      "slug": "pali",
+      "headword": "pali",
+      "game": "pali",
+      "pronunciation": "PA-li · /ˈpali/ · content word",
+      "meanings": [
+        "work",
+        "to make",
+        "to build"
+      ],
+      "lede": "Pali is useful whenever effort becomes action: making something, building it or working on it.",
+      "origin": {
+        "source_language": "Esperanto",
+        "source_word": "fari",
+        "note": "Linku identifies Esperanto fari, to do or make, as the immediate donor. Pali’s present uses include work and construction.",
+        "comparisons": [
+          "Esperanto fari"
+        ]
+      },
+      "sentence": {
+        "original": "ona li pali e supa.",
+        "gloss": "they PRED make OBJ horizontal.support",
+        "translation": "They make a table.",
+        "note": "This original teaching sentence reads supa as a table in a furniture-making context. E marks the object; li follows ona. The pronoun itself does not fix gender or number."
+      },
+      "source_note": "The borrowing record points to Esperanto fari, rather than an English lookalike. The table reading is supplied by context, not a new fixed compound.",
+      "sources": [
+        {
+          "title": "Linku: pali, meanings and documented origin",
+          "url": "https://linku.la/words/pali"
+        },
+        {
+          "title": "Linku: supa, meanings and documented origin",
+          "url": "https://linku.la/words/supa"
+        }
+      ]
+    },
+    {
+      "slug": "lukin",
+      "headword": "lukin",
+      "game": "lukin",
+      "pronunciation": "LU-kin · /ˈlukin/ · content word",
+      "meanings": [
+        "to look at",
+        "to see",
+        "to examine"
+      ],
+      "lede": "Lukin lets the sentence turn toward something visible. The object after e tells us what receives the attention.",
+      "origin": {
+        "source_language": "Tok Pisin",
+        "source_word": "lukim",
+        "note": "The immediate donor is Tok Pisin lukim. English look and him belong to the donor’s earlier history, not a direct English-to-Toki-Pona route.",
+        "comparisons": [
+          "Tok Pisin lukim",
+          "Earlier English look + him"
+        ]
+      },
+      "sentence": {
+        "original": "sina lukin e waso.",
+        "gloss": "you look.at OBJ bird",
+        "translation": "You look at the bird.",
+        "note": "An original teaching sentence with the direct object waso. Plain sina, like plain mi, takes no li."
+      },
+      "source_note": "Linku names Tok Pisin lukim as the immediate source and lists English look and him deeper in its history. The sentence uses visual attention, not the separate preverb use.",
+      "sources": [
+        {
+          "title": "Linku: lukin, meanings and documented origin",
+          "url": "https://linku.la/words/lukin"
+        }
+      ]
+    },
+    {
+      "slug": "tomo",
+      "headword": "tomo",
+      "game": "tomo",
+      "pronunciation": "TO-mo · /ˈtomo/ · content word",
+      "meanings": [
+        "building",
+        "room",
+        "indoor space"
+      ],
+      "lede": "Tomo can be the whole building or a space inside it. Context decides how large a roof the word needs.",
+      "origin": {
+        "source_language": "Esperanto",
+        "source_word": "domo",
+        "note": "Esperanto domo is the documented immediate source. The listed Latin domus and Greek dómos are deeper comparisons, not additional direct borrowings.",
+        "comparisons": [
+          "Esperanto domo"
+        ]
+      },
+      "sentence": {
+        "original": "tomo ni li suli.",
+        "gloss": "building this PRED big",
+        "translation": "This building is large.",
+        "note": "A teaching sentence with ni after the noun. Li separates the subject tomo ni from its descriptive predicate suli; no word corresponding to English “is” is needed."
+      },
+      "source_note": "Linku records Esperanto domo as the source, with Polish, Latin and Greek forms in its deeper comparison chain. Toki Pona usage is broader than a detached house.",
+      "sources": [
+        {
+          "title": "Linku: tomo, meanings and documented origin",
+          "url": "https://linku.la/words/tomo"
+        }
+      ]
+    },
+    {
+      "slug": "olin",
+      "headword": "olin",
+      "game": "olin",
+      "pronunciation": "O-lin · /ˈolin/ · content word",
+      "meanings": [
+        "to love",
+        "to show affection",
+        "to care deeply for"
+      ],
+      "lede": "Olin speaks of an emotional bond. It is a better fit for caring about somebody than for saying that a snack tastes excellent.",
+      "origin": {
+        "source_language": "Serbo-Croatian",
+        "source_word": "волим (volim)",
+        "note": "The source form means “I love”. Toki Pona olin is used with other subjects too; it does not encode “I” by itself.",
+        "comparisons": [
+          "Serbo-Croatian volim"
+        ]
+      },
+      "sentence": {
+        "original": "mi olin e mama mi.",
+        "gloss": "I love OBJ parent my",
+        "translation": "I love my parent.",
+        "note": "An original teaching example. Mama mi leaves the parent’s gender unspecified; the phrase after e is the person loved."
+      },
+      "source_note": "Linku identifies Serbo-Croatian volim and cautions against treating olin as a general-purpose translation of English “like a lot”. The donor’s first-person ending does not survive as Toki Pona conjugation.",
+      "sources": [
+        {
+          "title": "Linku: olin, meanings and documented origin",
+          "url": "https://linku.la/words/olin"
+        }
+      ]
     }
   ]
 }
